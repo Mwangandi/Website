@@ -1,0 +1,21 @@
+# === BEGIN __APP_SLUG__ ===
+# __APP_LABEL__
+Listen __PORT__
+<VirtualHost __SERVER_IP__:__PORT__>
+    ServerName __SERVER_IP__
+    DocumentRoot __DOC_ROOT__
+    <Directory __DOC_ROOT__>
+        DirectoryIndex index.html
+        Options -Indexes
+        AllowOverride All
+        Require all granted
+    </Directory>
+    FallbackResource /index.html
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+    ProxyPreserveHost On
+    ProxyRequests Off
+    ProxyPassMatch ^/(api|storage)(/.*)?$ unix:__PHP_SOCK__|fcgi://localhost/__BACKEND_PUBLIC__/index.php
+    ErrorLog  /var/log/httpd/__APP_SLUG__-error.log
+    CustomLog /var/log/httpd/__APP_SLUG__-access.log combined
+</VirtualHost>
+# === END __APP_SLUG__ ===
